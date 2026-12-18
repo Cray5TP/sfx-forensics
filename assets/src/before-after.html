@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:1600px;height:100px}
+.frame{width:1600px;height:auto;padding:36px 40px 30px;background:#101113}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.col h2{font:700 30px var(--sans);letter-spacing:-.02em;margin-bottom:4px}
+.col .cap{font:400 15px/1.45 var(--sans);color:var(--text-secondary);margin-bottom:14px;min-height:44px}
+.col img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}
+.before h2{color:#9c9c9c}.after h2{color:var(--rec)}
+</style></head><body class="en"><div class="frame"><div class="cols">
+<div class="col before"><h2>Before</h2><div class="cap">Raw waveform view of three files. You see the level, but not which one is a recording or what is wrong with it.</div><img src="ba/door_knock.raw.png"><img src="ba/scrape_loop.raw.png"><img src="ba/clipped_boom.raw.png"></div>
+<div class="col after"><h2>After</h2><div class="cap">The tool's own report for the same three files: verdict, loudness, onset, noise floor, centroid and flags such as clipped or looped.</div><img src="ba/door_knock.report.png"><img src="ba/scrape_loop.report.png"><img src="ba/clipped_boom.report.png"></div>
+</div></div></body></html>

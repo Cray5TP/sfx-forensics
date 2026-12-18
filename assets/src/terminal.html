@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:960px;height:600px}
+.frame{padding:28px}
+.win{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3a3a3a}
+.bar span{margin-left:10px;font:500 12px 'JetBrains Mono';color:var(--text-tertiary)}
+pre{flex:1;padding:18px 20px;font:400 12px/1.62 'JetBrains Mono';color:#cfcfcf;white-space:pre;overflow:hidden}
+.p{color:var(--haiku)} .c{color:var(--text-primary)} .d{color:var(--text-tertiary)} .o{color:var(--sonnet)} .b{color:var(--opus)}
+.cur{display:inline-block;width:8px;height:16px;background:#cfcfcf;vertical-align:-3px}</style></head><body class="en"><div class="frame"><div class="card win"><div class="bar"><i></i><i></i><i></i><span>~ — bash</span></div><pre id="t"></pre></div></div><script>
+const L=[["cmd", "python analysis/make_examples.py demo"], ["out", "wrote 5 files to demo/"], ["cmd", "python -m sfx_forensics demo/*.wav"], ["out", "<span class='d'>file                        dur s  verdict   p_synth   LUFS   peak  onset centroid  floor  flags</span>\nclipped_boom.wav             0.55  <span class='o'>synthetic</span>    1.00   -0.2    0.0   0.05     4259   -120  clipped, digital silence\ndoor_knock.wav               1.69  <span class='p'>recorded</span>     0.34  -21.4   -6.6   0.15     1072    -73  \nlaser_zap.wav                0.84  <span class='o'>synthetic</span>    0.99  -10.9   -3.1   0.00     2539   -120  digital silence\nscrape_loop.wav              2.70  <span class='p'>recorded</span>     0.06  -26.3  -15.3   0.00     6147    -33  looped\nsine_beep.wav                1.20  <span class='b'>pure_tone</span>    1.00   -5.2   -1.9   0.00      880     -5  pure tone"]];
+const CPS=34, PAUSE=0.7; const plan=[]; let t0=0.5;
+for(const [k,s] of L){ if(k=="cmd"){plan.push([k,s,t0,t0+s.length/CPS]);t0+=s.length/CPS+0.35;} else {plan.push([k,s,t0,t0]);t0+=PAUSE+(s.split("\n").length>4?2.6:0.3);} }
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(t){
+  let h="",typing=false;
+  for(const [k,s,a,b] of plan){
+    if(t<a) break;
+    if(k=="cmd"){const n=Math.min(s.length,Math.floor((t-a)*CPS)); h+=`<span class='p'>$</span> <span class='c'>${esc(s.slice(0,n))}</span>`; if(n<s.length){typing=true;break;} h+="\n";}
+    else h+=s+"\n";
+  }
+  if(!typing) h+=`<span class='p'>$</span> `;
+  h+=`<span class="cur" style="opacity:${typing||Math.floor(t*2)%2==0?1:0}"></span>`;
+  document.getElementById('t').innerHTML=h;
+}
+render(0);
+</script></body></html>

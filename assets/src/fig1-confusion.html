@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:640px;height:440px}
+.cm{display:grid;grid-template-columns:150px repeat(3,1fr);gap:8px;font-family:var(--sans)}
+.cm .corner{font:500 12px var(--sans);color:var(--text-tertiary);align-self:end;padding-bottom:6px}
+.cm .ch{font:700 17px var(--sans);text-align:center;align-self:end;padding-bottom:6px}
+.cm .rh{font:700 17px var(--sans);display:flex;flex-direction:column;justify-content:center}
+.cm .rh small{font:400 12px 'JetBrains Mono';color:var(--text-tertiary);margin-top:3px}
+.cm .cell{border-radius:10px;border:1px solid var(--line);height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cm .cell b{font:700 30px 'JetBrains Mono';letter-spacing:-.03em}
+.cm .cell span{font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-top:2px}
+
+.frame{padding:28px 32px}
+.eyebrow{margin-bottom:8px}
+h3{font:700 22px/1.2 var(--sans);letter-spacing:-.02em}
+.sub{font:400 13px/1.45 var(--sans);color:var(--text-secondary);margin:4px 0 16px}
+.cm{grid-template-columns:120px repeat(3,1fr)}.cm .cell{height:80px}</style></head><body class="en"><div class="frame"><div class="eyebrow">sfx-forensics</div><h3>Confusion matrix, 600 files</h3><div class="sub">Rows are the true class, columns what the tool said.</div><div class="cm"><div class="corner">truth ↓ / predicted →</div><div class="ch" style="color:var(--tone)">pure tone</div><div class="ch" style="color:var(--synth)">synthetic</div><div class="ch" style="color:var(--rec)">recorded</div><div class="rh" style="color:var(--tone)">pure tone<small>n=200</small></div><div class="cell" style="background:color-mix(in srgb, var(--tone) 78%, #191919)"><b>194</b><span>97%</span></div><div class="cell" style="background:rgba(255,80,80,0.07)"><b>6</b><span>3%</span></div><div class="cell" style="background:#191919"><b>0</b><span>·</span></div><div class="rh" style="color:var(--synth)">synthetic<small>n=200</small></div><div class="cell" style="background:rgba(255,80,80,0.15)"><b>14</b><span>7%</span></div><div class="cell" style="background:color-mix(in srgb, var(--synth) 66%, #191919)"><b>150</b><span>75%</span></div><div class="cell" style="background:rgba(255,80,80,0.40)"><b>36</b><span>18%</span></div><div class="rh" style="color:var(--rec)">recorded<small>n=200</small></div><div class="cell" style="background:#191919"><b>0</b><span>·</span></div><div class="cell" style="background:rgba(255,80,80,0.08)"><b>7</b><span>4%</span></div><div class="cell" style="background:color-mix(in srgb, var(--rec) 78%, #191919)"><b>193</b><span>96%</span></div></div></div></body></html>

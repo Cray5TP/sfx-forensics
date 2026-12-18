@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sfx-forensics"
+version = "0.1.0"
+description = "Measure sound-effect files (LUFS, peak, onset, noise floor, clipping, loops) and tell real recordings from synthesised sounds."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["numpy", "scipy", "soundfile"]
+
+[project.optional-dependencies]
+report = ["matplotlib"]
+dev = ["pytest", "matplotlib", "pyloudnorm"]
+
+[project.scripts]
+sfx-forensics = "sfx_forensics.cli:main"
+
+[tool.setuptools]
+packages = ["sfx_forensics"]
+
+[tool.setuptools.package-data]
+sfx_forensics = ["model.json"]

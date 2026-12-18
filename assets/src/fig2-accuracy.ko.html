@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:640px;height:440px}
+.cm{display:grid;grid-template-columns:150px repeat(3,1fr);gap:8px;font-family:var(--sans)}
+.cm .corner{font:500 12px var(--sans);color:var(--text-tertiary);align-self:end;padding-bottom:6px}
+.cm .ch{font:700 17px var(--sans);text-align:center;align-self:end;padding-bottom:6px}
+.cm .rh{font:700 17px var(--sans);display:flex;flex-direction:column;justify-content:center}
+.cm .rh small{font:400 12px 'JetBrains Mono';color:var(--text-tertiary);margin-top:3px}
+.cm .cell{border-radius:10px;border:1px solid var(--line);height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cm .cell b{font:700 30px 'JetBrains Mono';letter-spacing:-.03em}
+.cm .cell span{font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-top:2px}
+
+.frame{padding:28px 32px}
+.eyebrow{margin-bottom:8px}
+h3{font:700 22px/1.2 var(--sans);letter-spacing:-.02em}
+.sub{font:400 13px/1.45 var(--sans);color:var(--text-secondary);margin:4px 0 16px}
+.g{display:grid;grid-template-columns:190px 1fr 62px;gap:14px 12px;align-items:center;margin-top:6px}
+.gl{font:600 15px var(--sans)}.gl small{display:block;font:400 11px 'JetBrains Mono';color:var(--text-tertiary);margin-top:2px}
+.gb{height:18px;background:#222;border-radius:5px;overflow:hidden}.gb div{height:100%;border-radius:5px}
+.gv{font:600 15px 'JetBrains Mono';text-align:right}</style></head><body class="ko"><div class="frame"><div class="eyebrow">sfx-forensics</div><h3>소리 종류별 정확도</h3><div class="sub">합성음에 마이크 같은 잡음 바닥을 더하면 가장 많이 틀려요.</div><div class="g"><div class="gl">사인파<small>n=200</small></div><div class="gb"><div style="width:97.0%;background:var(--tone)"></div></div><div class="gv">97.0%</div><div class="gl">합성음, 깨끗함<small>n=148</small></div><div class="gb"><div style="width:89.2%;background:var(--synth)"></div></div><div class="gv">89.2%</div><div class="gl">합성음 + 잡음 바닥<small>n=52</small></div><div class="gb"><div style="width:34.6%;background:var(--synth)"></div></div><div class="gv">34.6%</div><div class="gl">녹음 흉내<small>n=146</small></div><div class="gb"><div style="width:96.6%;background:var(--rec)"></div></div><div class="gv">96.6%</div><div class="gl">녹음, 아주 조용함<small>n=54</small></div><div class="gb"><div style="width:96.3%;background:var(--rec)"></div></div><div class="gv">96.3%</div></div></div></body></html>

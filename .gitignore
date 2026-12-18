@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.cache/
+out/
+tmp/
+*.egg-info/
+.bench.log
+.gif.log

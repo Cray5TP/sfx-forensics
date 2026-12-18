@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>.frame{width:1280px;height:720px}
+.cm{display:grid;grid-template-columns:150px repeat(3,1fr);gap:8px;font-family:var(--sans)}
+.cm .corner{font:500 12px var(--sans);color:var(--text-tertiary);align-self:end;padding-bottom:6px}
+.cm .ch{font:700 17px var(--sans);text-align:center;align-self:end;padding-bottom:6px}
+.cm .rh{font:700 17px var(--sans);display:flex;flex-direction:column;justify-content:center}
+.cm .rh small{font:400 12px 'JetBrains Mono';color:var(--text-tertiary);margin-top:3px}
+.cm .cell{border-radius:10px;border:1px solid var(--line);height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cm .cell b{font:700 30px 'JetBrains Mono';letter-spacing:-.03em}
+.cm .cell span{font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-top:2px}
+
+.frame{padding:48px 56px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px}
+h2{font:700 30px/1.15 var(--sans);letter-spacing:-.02em;margin:10px 0 6px}
+.sub{font:400 15px/1.45 var(--sans);color:var(--text-secondary);margin-bottom:22px}
+.left{padding:30px 30px 24px}
+.right{display:grid;gap:16px;grid-template-rows:repeat(3,1fr)}.left .cm .cell{height:112px}
+.m{padding:20px 24px;display:flex;align-items:center;gap:22px}
+.m .n{font:700 42px/1 'JetBrains Mono';letter-spacing:-.04em;min-width:210px;white-space:nowrap}
+.m .t b{display:block;font:600 17px var(--sans)}.m .t span{font:400 13px/1.4 var(--sans);color:var(--text-secondary)}
+.foot{position:absolute;left:56px;bottom:18px}
+</style></head><body class="ko"><div class="frame">
+<div class="card left">
+  <div class="eyebrow">분류</div>
+  <h2>생성한 소리 600개에서 89.5%</h2>
+  <div class="sub">시드 101~105예요. 기준값을 정할 때 쓰지 않았어요. 잡음 바닥을 더한 합성음, 아주 조용한 녹음 같은 어려운 경우도 넣었어요.</div>
+  <div class="cm"><div class="corner">정답 ↓ / 판정 →</div><div class="ch" style="color:var(--tone)">순수 톤</div><div class="ch" style="color:var(--synth)">합성음</div><div class="ch" style="color:var(--rec)">녹음</div><div class="rh" style="color:var(--tone)">순수 톤<small>n=200</small></div><div class="cell" style="background:color-mix(in srgb, var(--tone) 78%, #191919)"><b>194</b><span>97%</span></div><div class="cell" style="background:rgba(255,80,80,0.07)"><b>6</b><span>3%</span></div><div class="cell" style="background:#191919"><b>0</b><span>·</span></div><div class="rh" style="color:var(--synth)">합성음<small>n=200</small></div><div class="cell" style="background:rgba(255,80,80,0.15)"><b>14</b><span>7%</span></div><div class="cell" style="background:color-mix(in srgb, var(--synth) 66%, #191919)"><b>150</b><span>75%</span></div><div class="cell" style="background:rgba(255,80,80,0.40)"><b>36</b><span>18%</span></div><div class="rh" style="color:var(--rec)">녹음<small>n=200</small></div><div class="cell" style="background:#191919"><b>0</b><span>·</span></div><div class="cell" style="background:rgba(255,80,80,0.08)"><b>7</b><span>4%</span></div><div class="cell" style="background:color-mix(in srgb, var(--rec) 78%, #191919)"><b>193</b><span>96%</span></div></div>
+</div>
+<div class="right">
+  <div class="card m"><div class="n" style="color:var(--rec)">0.009 LU</div><div class="t"><b>음량 최대 차이</b><span>파일 118개, ffmpeg ebur128 대비 (평균 0.005 LU)</span></div></div>
+  <div class="card m"><div class="n" style="color:var(--warn)">27 ms</div><div class="t"><b>파일 하나당 중앙값</b><span>소리 1초당 13 ms, CPU만 사용, 파일 600개</span></div></div>
+  <div class="card m"><div class="n" style="color:var(--tone)">11 / 14</div><div class="t"><b>진짜 CC0 녹음 중 '녹음' 판정</b><span>위키미디어 커먼스, 실행할 때 받아요. 정답은 제목 기준이고 귀로 확인하지 않았어요</span></div></div>
+</div>
+<div class="foot">시험 소리는 코드로 만들어요. 녹음 부류는 녹음 과정을 흉내 낸 SIMULATED 신호예요.</div></div></body></html>
